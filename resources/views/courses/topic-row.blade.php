@@ -32,6 +32,7 @@
             </select>
         </div>
 
+        @if(config('features.gemini_ai'))
         @if(! empty($existingFiles))
             <fieldset class="md:col-span-2">
                 <legend class="mb-2 text-sm text-slate-700">Modul tersimpan <span class="text-slate-500">(centang untuk menghapus)</span></legend>
@@ -61,5 +62,6 @@
             <p class="selected-files-list mt-1 hidden text-xs text-slate-600"></p>
             <p class="file-size-error mt-1 hidden text-xs text-red-700" role="alert"></p>
         </div>
+        @endif
     </div>
 </div>

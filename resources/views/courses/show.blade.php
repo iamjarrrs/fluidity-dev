@@ -85,7 +85,7 @@
                         <div class="mt-1.5 h-2 rounded-full bg-slate-200"><div class="h-2 rounded-full {{ $bar }}" style="width: {{ $pct }}%"></div></div>
                     </div>
 
-                    @if($topic->ai_summary)
+                    @if(config('features.gemini_ai') && $topic->ai_summary)
                         <div class="mt-4 rounded-lg bg-slate-50 p-4">
                             <p class="text-xs text-slate-500">Rangkuman dari Gemini</p>
                             <p class="mt-1 text-sm leading-relaxed text-slate-700">{{ $topic->ai_summary }}</p>

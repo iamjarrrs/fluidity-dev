@@ -56,7 +56,9 @@
 
     <!-- Masukan Gemini -->
     <section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6" aria-labelledby="feedback-title">
-        <h2 id="feedback-title" class="text-base font-medium text-slate-900">Masukan dari Gemini</h2>
+        <h2 id="feedback-title" class="text-base font-medium text-slate-900">
+            {{ config('features.gemini_ai') ? 'Masukan dari Gemini' : 'Catatan Sesi Belajar' }}
+        </h2>
         <p class="mt-3 text-sm leading-relaxed text-slate-700">{{ $review->ai_feedback }}</p>
 
         <dl class="mt-6 space-y-5 border-t border-slate-200 pt-5">

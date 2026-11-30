@@ -84,9 +84,11 @@
                 <h2 id="recall-title" class="text-base font-medium text-slate-900">Pilih satu pertanyaan</h2>
                 <p class="mt-1 text-sm text-slate-600">Jawab tanpa melihat modul. Setelah ini kamu menjelaskannya dengan bahasamu sendiri</p>
             </div>
+            @if(config('features.gemini_ai'))
             <button type="button" @click="refreshQuestions()" :disabled="isRefreshing"
                 class="self-start shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 hover:bg-slate-100 disabled:opacity-50 transition-colors"
                 x-text="isRefreshing ? 'Membuat soal…' : 'Soal lain'"></button>
+            @endif
         </div>
 
         <div class="mt-6 space-y-3">
@@ -135,7 +137,7 @@
             <div class="mt-4 flex justify-end">
                 <button type="submit" :disabled="explanation.length < 20 || isSubmitting"
                     class="h-11 rounded-full bg-primary-600 px-6 text-sm font-medium text-white hover:bg-primary-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 transition-colors"
-                    x-text="isSubmitting ? 'Gemini sedang menilai…' : 'Kirim penjelasan'"></button>
+                    x-text="isSubmitting ? '{{ config('features.gemini_ai') ? 'Gemini sedang menilai…' : 'Menyimpan progres…' }}' : 'Kirim penjelasan'"></button>
             </div>
         </form>
     </section>

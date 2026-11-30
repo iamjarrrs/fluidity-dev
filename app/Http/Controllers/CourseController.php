@@ -47,11 +47,14 @@ class CourseController extends Controller
             foreach ($validated['topics'] as $index => $topicData) {
                 $uploadedFiles = $this->collectUploadedFiles($request, $index);
                 $processed = $this->processModuleFiles($uploadedFiles, $topicData['title']);
-                $aiResult = $geminiService->processModule(
-                    $processed['snippet'],
-                    $topicData['title'],
-                    $processed['pdfFallbackPath']
-                );
+
+                $aiResult = config('features.gemini_ai')
+                    ? $geminiService->processModule(
+                        $processed['snippet'],
+                        $topicData['title'],
+                        $processed['pdfFallbackPath']
+                    )
+                    : ['summary' => null, 'questions' => []];
 
                 Topic::create([
                     'course_id' => $course->id,
@@ -166,9 +169,9 @@ class CourseController extends Controller
                         'module_files' => $mergedFiles,
                     ];
 
-                    // Re-generate AI summary & questions hanya jika ada file baru atau judul berubah
+                    // Re-generate AI summary & questions hanya jika fitur Gemini AI aktif dan ada file baru atau judul berubah
                     $titleChanged = $existingTopic->title !== $topicData['title'];
-                    if ($hasNewFiles || $titleChanged) {
+                    if (config('features.gemini_ai') && ($hasNewFiles || $titleChanged)) {
                         $combinedSnippet = $hasNewFiles
                             ? $processedNew['snippet']
                             : $this->buildSnippetFromStoredFiles($mergedFiles, $topicData['title']);
@@ -185,11 +188,13 @@ class CourseController extends Controller
                 } else {
                     // Bab baru ditambahkan saat edit
                     $processed = $this->processModuleFiles($uploadedFiles, $topicData['title']);
-                    $aiResult = $geminiService->processModule(
-                        $processed['snippet'],
-                        $topicData['title'],
-                        $processed['pdfFallbackPath']
-                    );
+                    $aiResult = config('features.gemini_ai')
+                        ? $geminiService->processModule(
+                            $processed['snippet'],
+                            $topicData['title'],
+                            $processed['pdfFallbackPath']
+                        )
+                        : ['summary' => null, 'questions' => []];
 
                     $newTopic = Topic::create([
                         'course_id' => $course->id,

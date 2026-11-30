@@ -39,6 +39,24 @@ class StudySessionController extends Controller
             $session->update(['status' => 'in_progress']);
         }
 
+        // Jika fitur Gemini AI dinonaktifkan (mode Semifinal), pakai pertanyaan panduan standar
+        if (! config('features.gemini_ai')) {
+            $topicTitle = $session->topic->title;
+            $questions = [
+                "Jelaskan inti konsep dari {$topicTitle} dengan bahasa Anda sendiri seolah mengajarkannya kepada teman.",
+                "Apa hubungan antar-konsep utama atau mekanisme kerja pada materi {$topicTitle}?",
+                "Berikan satu contoh penerapan nyata atau studi kasus dari materi {$topicTitle}.",
+            ];
+
+            return view('session.room', [
+                'session' => $session,
+                'topic' => $session->topic,
+                'course' => $session->topic->course,
+                'aiSummary' => '',
+                'questions' => $questions,
+            ]);
+        }
+
         // Ambil rangkuman & bank pertanyaan yang sudah tersimpan di database agar loading instan
         $aiSummary = $session->topic->ai_summary ?? '';
         $allQuestions = $session->topic->ai_questions ?? [];
@@ -133,12 +151,17 @@ class StudySessionController extends Controller
 
         $session->load('topic');
 
-        // Panggil Gemini AI untuk evaluasi Feynman
-        $evaluation = $geminiService->evaluateFeynman(
-            $session->topic,
-            $validated['question'],
-            $validated['explanation']
-        );
+        // Panggil Gemini AI jika fitur aktif; jika nonaktif (Semifinal), catat progres standar
+        $evaluation = config('features.gemini_ai')
+            ? $geminiService->evaluateFeynman(
+                $session->topic,
+                $validated['question'],
+                $validated['explanation']
+            )
+            : [
+                'feedback' => 'Penjelasan Feynman dan sesi Active Recall Anda telah berhasil dicatat. Algoritma SM-2 telah memperbarui tingkat penguasaan dan menjadwalkan sesi review berikutnya.',
+                'score' => 4,
+            ];
 
         // Simpan review sesi belajar
         $review = SessionReview::create([

@@ -46,12 +46,15 @@
                 <p class="mt-1 text-xl font-semibold text-slate-900 tabular-nums">{{ $currentStart }} - {{ $currentEnd }} WIB</p>
                 <p class="mt-1 text-sm text-slate-500">Maksimal {{ $maxDaily }} sesi per hari</p>
             </div>
+            @if(config('features.manual_free_slot'))
             <button type="button" @click="openPref = !openPref"
                 class="self-start sm:self-auto rounded-full border border-slate-200 px-3 py-1.5 font-medium text-slate-800 hover:bg-slate-100 transition-colors">
                 <span x-text="openPref ? 'Tutup' : 'Atur jam luang'"></span>
             </button>
+            @endif
         </div>
 
+        @if(config('features.manual_free_slot'))
         <form x-show="openPref" x-transition method="POST" action="{{ route('preferences.update') }}"
             x-data="{ startH: '{{ $startH }}', startM: '{{ $startM }}', endH: '{{ $endH }}', endM: '{{ $endM }}' }"
             class="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
@@ -108,6 +111,7 @@
                 </button>
             </div>
         </form>
+        @endif
     </section>
 
     @if($plan->isEmpty())

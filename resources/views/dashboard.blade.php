@@ -268,12 +268,15 @@
                         <p class="mt-1 text-xl font-semibold text-slate-900 tabular-nums">{{ substr($user->study_window_start ?? '08:00', 0, 5) }} - {{ substr($user->study_window_end ?? '22:00', 0, 5) }} WIB</p>
                         <p class="mt-1 text-sm text-slate-500">Maksimal {{ $user->max_daily_sessions ?? 2 }} sesi per hari supaya tidak burnout</p>
                     </div>
+                    @if(config('features.manual_free_slot'))
                     <button type="button" @click="editingPref = !editingPref"
                         class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-100 text-slate-800 font-medium transition-colors">
                         <span x-text="editingPref ? 'Tutup' : 'Atur jam luang'"></span>
                     </button>
+                    @endif
                 </div>
 
+                @if(config('features.manual_free_slot'))
                 @php
                     $currentStart = substr($user->study_window_start ?? '08:00', 0, 5);
                     $currentEnd = substr($user->study_window_end ?? '22:00', 0, 5);
@@ -336,6 +339,7 @@
                         </button>
                     </div>
                 </form>
+                @endif
             </section>
         </div>
     </div>

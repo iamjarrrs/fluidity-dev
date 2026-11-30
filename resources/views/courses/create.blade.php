@@ -56,7 +56,11 @@
                 <div>
                     <h2 id="topics-title" class="text-base font-medium text-slate-900">Bab dan modul materi</h2>
                     <p class="mt-1 max-w-xl text-sm text-slate-600">
-                        Beri bobot kesulitan tiap bab. Gemini merangkum modul yang kamu unggah dan menyiapkan pertanyaan untuk sesi Active Recall.
+                        @if(config('features.gemini_ai'))
+                            Beri bobot kesulitan tiap bab. Gemini merangkum modul yang kamu unggah dan menyiapkan pertanyaan untuk sesi Active Recall.
+                        @else
+                            Tentukan daftar bab beserta bobot kesulitannya untuk prioritas penjadwalan belajar otomatis.
+                        @endif
                     </p>
                 </div>
                 <button type="button" id="add-topic-btn" class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 hover:bg-slate-100 transition-colors">

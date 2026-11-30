@@ -17,7 +17,11 @@
 
     <h1 class="mt-6 text-2xl sm:text-3xl font-medium text-slate-900">Edit mata kuliah</h1>
     <p class="mt-2 max-w-2xl text-slate-600">
-        Perbarui tanggal ujian, bab, dan modul. Kalau judul bab atau modulnya berubah, Gemini menyusun ulang rangkuman dan pertanyaan Active Recall.
+        @if(config('features.gemini_ai'))
+            Perbarui tanggal ujian, bab, dan modul. Kalau judul bab atau modulnya berubah, Gemini menyusun ulang rangkuman dan pertanyaan Active Recall.
+        @else
+            Perbarui detail mata kuliah, tanggal ujian, serta daftar bab materi belajar Anda.
+        @endif
     </p>
 
     <form action="{{ route('courses.update', $course->id) }}" method="POST" enctype="multipart/form-data" class="mt-6 space-y-6"
